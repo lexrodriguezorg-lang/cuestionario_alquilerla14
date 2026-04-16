@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#e8192c">
+<title>Alquiler La 14 · Configuración del sistema</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"Barlow",sans-serif;background:#f2f3f8;color:#111;min-height:100vh;-webkit-tap-highlight-color:transparent;}
+
+/* TOP BAR */
+.topbar{background:#e8192c;padding:14px 20px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(232,25,44,.3);}
+.top-pill{background:rgba(255,255,255,.2);border-radius:9px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:900;font-style:italic;color:#fff;flex-shrink:0;}
+.top-name{font-family:"Barlow Condensed",sans-serif;font-size:17px;font-weight:900;color:#fff;}
+.top-tag{font-size:11px;color:rgba(255,255,255,.65);font-weight:500;}
+
+/* HERO */
+.hero{background:linear-gradient(155deg,#0d0000,#180008,#0d0b00);padding:44px 24px 36px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:"14";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Barlow Condensed",sans-serif;font-size:240px;font-weight:900;font-style:italic;color:#e8192c;opacity:.05;line-height:1;pointer-events:none;}
+.hero-tag{display:inline-block;background:rgba(255,214,0,.14);border:1px solid rgba(255,214,0,.32);color:#ffd600;font-size:10px;font-weight:800;padding:4px 14px;border-radius:20px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;}
+.hero-title{font-family:"Barlow Condensed",sans-serif;font-size:40px;font-weight:900;font-style:italic;color:#fff;line-height:.92;letter-spacing:-1px;margin-bottom:10px;position:relative;}
+.hero-title em{color:#ff3347;}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.45);line-height:1.6;max-width:320px;margin:0 auto;}
+
+/* PROGRESS */
+.progress-wrap{background:#fff;padding:16px 20px 0;border-bottom:1px solid #e8e8ee;}
+.progress-bar{height:3px;background:#eee;border-radius:2px;overflow:hidden;margin-bottom:12px;}
+.progress-fill{height:100%;background:#e8192c;border-radius:2px;transition:width .4s ease;}
+.progress-steps{display:flex;justify-content:space-between;padding-bottom:12px;}
+.ps{font-size:10px;font-weight:700;color:#ccc;text-align:center;flex:1;cursor:pointer;}
+.ps.done{color:#e8192c;}
+.ps.cur{color:#e8192c;font-weight:800;}
+
+/* SECTIONS */
+.section{display:none;padding:22px 20px 100px;max-width:480px;margin:0 auto;}
+.section.on{display:block;}
+.sec-num{font-size:10px;font-weight:800;color:#e8192c;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.sec-title{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:900;color:#111;margin-bottom:4px;}
+.sec-sub{font-size:13px;color:#888;margin-bottom:24px;line-height:1.6;}
+
+/* QUESTION */
+.q{margin-bottom:24px;}
+.q-label{font-size:14px;font-weight:700;color:#111;margin-bottom:10px;display:block;line-height:1.4;}
+.q-hint{font-size:12px;color:#999;margin-bottom:10px;margin-top:-6px;display:block;}
+
+/* PILLS */
+.pills{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{border:1.5px solid #ddd;border-radius:20px;padding:8px 15px;font-size:13px;font-weight:600;color:#555;background:#fff;cursor:pointer;transition:all .12s;font-family:"Barlow",sans-serif;}
+.pill:active{transform:scale(.97);}
+.pill.on{background:#fff0f0;border-color:#e8192c;color:#e8192c;}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.crd{border:1.5px solid #ddd;border-radius:14px;padding:16px 12px;text-align:center;background:#fff;cursor:pointer;transition:all .12s;}
+.crd:active{transform:scale(.97);}
+.crd.on{background:#fff0f0;border-color:#e8192c;}
+.crd-ic{font-size:26px;margin-bottom:8px;}
+.crd-t{font-size:13px;font-weight:700;color:#111;}
+.crd-s{font-size:11px;color:#888;margin-top:3px;}
+.crd.on .crd-t{color:#e8192c;}
+
+/* INPUTS */
+.inp{width:100%;border:1.5px solid #ddd;border-radius:10px;padding:12px 14px;font-size:15px;font-family:"Barlow",sans-serif;color:#111;outline:none;background:#fff;transition:border-color .15s;}
+.inp:focus{border-color:#e8192c;}
+.inp::placeholder{color:#bbb;}
+textarea.inp{height:90px;resize:none;}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.inp-group{margin-bottom:16px;}
+.inp-label{font-size:11px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;display:block;}
+
+/* PRIORITY LIST */
+.pri-list{display:flex;flex-direction:column;gap:8px;}
+.pri{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1.5px solid #eee;border-radius:10px;cursor:grab;}
+.pri:active{cursor:grabbing;}
+.pri-n{font-size:11px;font-weight:800;color:#e8192c;width:18px;flex-shrink:0;}
+.pri-t{font-size:13px;color:#111;flex:1;}
+.pri-ic{font-size:16px;color:#ccc;flex-shrink:0;}
+
+/* BOTTOM NAV */
+.bot{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;box-shadow:0 -4px 20px rgba(0,0,0,.08);}
+.btn-back{background:transparent;border:1.5px solid #ddd;border-radius:10px;padding:12px 18px;font-size:14px;font-weight:700;color:#888;cursor:pointer;font-family:"Barlow",sans-serif;flex-shrink:0;}
+.btn-next{flex:1;background:#e8192c;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;font-family:"Barlow",sans-serif;text-transform:uppercase;letter-spacing:.04em;box-shadow:0 4px 16px rgba(232,25,44,.3);}
+.btn-next:active{transform:scale(.98);}
+
+/* CONFIRM SCREEN */
+.confirm{text-align:center;padding:40px 24px 100px;}
+.confirm-ic{font-size:64px;margin-bottom:16px;}
+.confirm-t{font-family:"Barlow Condensed",sans-serif;font-size:30px;font-weight:900;color:#111;margin-bottom:8px;}
+.confirm-s{font-size:14px;color:#666;line-height:1.6;margin-bottom:28px;}
+.confirm-card{background:#fff;border:1.5px solid #eee;border-radius:14px;padding:18px;text-align:left;margin-bottom:20px;}
+.confirm-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f5f5f8;font-size:13px;}
+.confirm-row:last-child{border-bottom:none;}
+.ck{color:#888;}
+.cv{font-weight:700;color:#111;}
+.btn-wa{width:100%;background:#25d366;border:none;border-radius:12px;padding:15px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;font-family:"Barlow",sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 16px rgba(37,211,102,.35);}
+.btn-wa:active{transform:scale(.98);}
+
+/* TOAST */
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);background:#111;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:999;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="top-pill">14</div>
+  <div>
+    <div class="top-name">ALQUILER LA 14</div>
+    <div class="top-tag">Configuración del sistema</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="hero-section">
+  <div style="position:relative;z-index:1">
+    <div class="hero-tag">La Dorada, Caldas · Colombia</div>
+    <div class="hero-title">CONFIGURA<br><em>TU SISTEMA</em></div>
+    <div class="hero-sub" style="margin-top:10px">Responde estas preguntas para que armemos el sistema exacto que necesitas. Toma menos de 10 minutos.</div>
+    <button onclick="startQ()" style="margin-top:22px;background:#e8192c;color:#fff;border:none;padding:14px 28px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:Barlow,sans-serif;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 6px 24px rgba(232,25,44,.4)">Comenzar →</button>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap" id="prog-wrap" style="display:none">
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:14%"></div></div>
+  <div class="progress-steps">
+    <div class="ps cur" id="ps1">Flota</div>
+    <div class="ps" id="ps2">Operación</div>
+    <div class="ps" id="ps3">Pagos</div>
+    <div class="ps" id="ps4">Equipo</div>
+    <div class="ps" id="ps5">Tecnología</div>
+    <div class="ps" id="ps6">Prioridades</div>
+    <div class="ps" id="ps7">Datos</div>
+  </div>
+</div>
+
+<!-- SECTION 1: FLOTA -->
+<div class="section" id="sec1">
+  <div class="sec-num">Sección 1 de 7</div>
+  <div class="sec-title">Tu flota</div>
+  <div class="sec-sub">Cuéntame cómo está compuesto tu negocio hoy.</div>
+
+  <div class="q">
+    <span class="q-label">¿Cuántos vehículos tienes en total?</span>
+    <span class="q-hint">Incluyendo los que están en mantenimiento.</span>
+    <div class="pills" id="q-flota">
+      <div class="pill" onclick="pick(this,'q-flota',false)">1 — 3</div>
+      <div class="pill" onclick="pick(this,'q-flota',false)">4 — 7</div>
+      <div class="pill" onclick="pick(this,'q-flota',false)">8 — 12</div>
+      <div class="pill" onclick="pick(this,'q-flota',false)">13 — 20</div>
+      <div class="pill" onclick="pick(this,'q-flota',false)">Más de 20</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Qué tipos de vehículos tienes?</span>
+    <span class="q-hint">Puedes seleccionar varios.</span>
+    <div class="pills" id="q-tipos">
+      <div class="pill" onclick="pick(this,'q-tipos',true)">🏍 Motos</div>
+      <div class="pill" onclick="pick(this,'q-tipos',true)">🚗 Carros</div>
+      <div class="pill" onclick="pick(this,'q-tipos',true)">🚲 Bicicletas</div>
+      <div class="pill" onclick="pick(this,'q-tipos',true)">🛥️ Motos de agua</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Gestionas vehículos de otras personas?</span>
+    <span class="q-hint">Por ejemplo, motos de amigos o inversionistas que tú operas.</span>
+    <div class="pills" id="q-terceros">
+      <div class="pill" onclick="pick(this,'q-terceros',false)">Sí, ya tengo varios</div>
+      <div class="pill" onclick="pick(this,'q-terceros',false)">Sí, uno o dos</div>
+      <div class="pill" onclick="pick(this,'q-terceros',false)">No, pero me interesa</div>
+      <div class="pill" onclick="pick(this,'q-terceros',false)">Solo los míos</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: OPERACIÓN -->
+<div class="section" id="sec2">
+  <div class="sec-num">Sección 2 de 7</div>
+  <div class="sec-title">Operación actual</div>
+  <div class="sec-sub">Cómo funciona el negocio hoy, antes del sistema.</div>
+
+  <div class="q">
+    <span class="q-label">¿Cómo recibes reservas hoy?</span>
+    <span class="q-hint">Selecciona todo lo que usas.</span>
+    <div class="pills" id="q-canales">
+      <div class="pill" onclick="pick(this,'q-canales',true)">💬 WhatsApp</div>
+      <div class="pill" onclick="pick(this,'q-canales',true)">📞 Llamada</div>
+      <div class="pill" onclick="pick(this,'q-canales',true)">🚶 Presencial</div>
+      <div class="pill" onclick="pick(this,'q-canales',true)">📱 Redes sociales</div>
+      <div class="pill" onclick="pick(this,'q-canales',true)">Sin sistema fijo</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Cómo manejas los contratos?</span>
+    <div class="pills" id="q-contratos">
+      <div class="pill" onclick="pick(this,'q-contratos',false)">Papel físico</div>
+      <div class="pill" onclick="pick(this,'q-contratos',false)">Word / PDF impreso</div>
+      <div class="pill" onclick="pick(this,'q-contratos',false)">Solo de palabra</div>
+      <div class="pill" onclick="pick(this,'q-contratos',false)">No tengo contrato</div>
+      <div class="pill" onclick="pick(this,'q-contratos',false)">Ya tengo algo digital</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Qué le pides al cliente antes de entregar?</span>
+    <span class="q-hint">Selecciona todo lo que aplique.</span>
+    <div class="pills" id="q-requisitos">
+      <div class="pill" onclick="pick(this,'q-requisitos',true)">🪪 Cédula</div>
+      <div class="pill" onclick="pick(this,'q-requisitos',true)">💰 Depósito / garantía</div>
+      <div class="pill" onclick="pick(this,'q-requisitos',true)">🚗 Licencia de conducir</div>
+      <div class="pill" onclick="pick(this,'q-requisitos',true)">📸 Foto del cliente</div>
+      <div class="pill" onclick="pick(this,'q-requisitos',true)">👥 Referencias</div>
+      <div class="pill" onclick="pick(this,'q-requisitos',true)">Nada por ahora</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Cuántos arriendos haces en promedio por semana?</span>
+    <div class="pills" id="q-volumen">
+      <div class="pill" onclick="pick(this,'q-volumen',false)">1 — 5</div>
+      <div class="pill" onclick="pick(this,'q-volumen',false)">6 — 10</div>
+      <div class="pill" onclick="pick(this,'q-volumen',false)">11 — 20</div>
+      <div class="pill" onclick="pick(this,'q-volumen',false)">Más de 20</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: PAGOS -->
+<div class="section" id="sec3">
+  <div class="sec-num">Sección 3 de 7</div>
+  <div class="sec-title">Precios y pagos</div>
+  <div class="sec-sub">Cómo está la parte financiera del negocio.</div>
+
+  <div class="q">
+    <span class="q-label">¿Cuál es el rango de precio por día de tus vehículos?</span>
+    <div class="inp-row">
+      <div class="inp-group">
+        <span class="inp-label">El más barato</span>
+        <input class="inp" id="precio-min" placeholder="Ej: $50.000" type="text">
+      </div>
+      <div class="inp-group">
+        <span class="inp-label">El más caro</span>
+        <input class="inp" id="precio-max" placeholder="Ej: $150.000" type="text">
+      </div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Cuánto cobras de depósito de garantía normalmente?</span>
+    <div class="pills" id="q-deposito-monto">
+      <div class="pill" onclick="pick(this,'q-deposito-monto',false)">No cobro</div>
+      <div class="pill" onclick="pick(this,'q-deposito-monto',false)">Igual al arriendo</div>
+      <div class="pill" onclick="pick(this,'q-deposito-monto',false)">El doble del arriendo</div>
+      <div class="pill" onclick="pick(this,'q-deposito-monto',false)">Monto fijo</div>
+      <div class="pill" onclick="pick(this,'q-deposito-monto',false)">Depende del cliente</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Qué métodos de pago aceptas?</span>
+    <span class="q-hint">Selecciona todos los que usas.</span>
+    <div class="pills" id="q-pagos">
+      <div class="pill" onclick="pick(this,'q-pagos',true)">💜 Nequi</div>
+      <div class="pill" onclick="pick(this,'q-pagos',true)">🏦 Bancolombia</div>
+      <div class="pill" onclick="pick(this,'q-pagos',true)">💵 Efectivo</div>
+      <div class="pill" onclick="pick(this,'q-pagos',true)">💳 Daviplata</div>
+      <div class="pill" onclick="pick(this,'q-pagos',true)">💳 Tarjeta</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Emites algún tipo de factura o recibo hoy?</span>
+    <div class="pills" id="q-factura">
+      <div class="pill" onclick="pick(this,'q-factura',false)">Sí, factura electrónica</div>
+      <div class="pill" onclick="pick(this,'q-factura',false)">Solo un recibo informal</div>
+      <div class="pill" onclick="pick(this,'q-factura',false)">No emito nada</div>
+      <div class="pill" onclick="pick(this,'q-factura',false)">Quiero empezar a hacerlo</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: EQUIPO -->
+<div class="section" id="sec4">
+  <div class="sec-num">Sección 4 de 7</div>
+  <div class="sec-title">Tu equipo y dolores</div>
+  <div class="sec-sub">Qué parte del negocio te quita más tiempo o plata.</div>
+
+  <div class="q">
+    <span class="q-label">¿Cuántas personas trabajan contigo?</span>
+    <div class="pills" id="q-equipo">
+      <div class="pill" onclick="pick(this,'q-equipo',false)">Solo yo</div>
+      <div class="pill" onclick="pick(this,'q-equipo',false)">Yo + 1 ayudante</div>
+      <div class="pill" onclick="pick(this,'q-equipo',false)">2 — 3 personas</div>
+      <div class="pill" onclick="pick(this,'q-equipo',false)">Más de 3</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Cuál es tu mayor problema hoy?</span>
+    <span class="q-hint">El que más plata o tiempo te hace perder. Máximo 2.</span>
+    <div class="pills" id="q-dolor">
+      <div class="pill" onclick="pick(this,'q-dolor',true)">Cobrar clientes morosos</div>
+      <div class="pill" onclick="pick(this,'q-dolor',true)">Gestionar disponibilidad</div>
+      <div class="pill" onclick="pick(this,'q-dolor',true)">Hacer contratos</div>
+      <div class="pill" onclick="pick(this,'q-dolor',true)">Controlar SOAT / RTM</div>
+      <div class="pill" onclick="pick(this,'q-dolor',true)">Conseguir clientes</div>
+      <div class="pill" onclick="pick(this,'q-dolor',true)">Saber cuánto gano</div>
+      <div class="pill" onclick="pick(this,'q-dolor',true)">Responder WhatsApp todo el día</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿En qué horarios operas normalmente?</span>
+    <div class="pills" id="q-horario">
+      <div class="pill" onclick="pick(this,'q-horario',false)">Lunes a viernes</div>
+      <div class="pill" onclick="pick(this,'q-horario',false)">Lunes a sábado</div>
+      <div class="pill" onclick="pick(this,'q-horario',false)">Todos los días</div>
+      <div class="pill" onclick="pick(this,'q-horario',false)">Horario flexible</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: TECNOLOGÍA -->
+<div class="section" id="sec5">
+  <div class="sec-num">Sección 5 de 7</div>
+  <div class="sec-title">Tecnología</div>
+  <div class="sec-sub">Para diseñar algo que de verdad uses en el día a día.</div>
+
+  <div class="q">
+    <span class="q-label">¿Qué tan cómodo eres con apps y tecnología?</span>
+    <div class="cards" id="q-tech">
+      <div class="crd" onclick="pickCard(this,'q-tech')">
+        <div class="crd-ic">📱</div>
+        <div class="crd-t">Básico</div>
+        <div class="crd-s">Uso WhatsApp y poco más</div>
+      </div>
+      <div class="crd" onclick="pickCard(this,'q-tech')">
+        <div class="crd-ic">💻</div>
+        <div class="crd-t">Intermedio</div>
+        <div class="crd-s">Uso varias apps sin problema</div>
+      </div>
+      <div class="crd" onclick="pickCard(this,'q-tech')">
+        <div class="crd-ic">⚙️</div>
+        <div class="crd-t">Avanzado</div>
+        <div class="crd-s">Me defiendo con cualquier cosa</div>
+      </div>
+      <div class="crd" onclick="pickCard(this,'q-tech')">
+        <div class="crd-ic">🙋</div>
+        <div class="crd-t">Prefiero simple</div>
+        <div class="crd-s">Mientras más fácil, mejor</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Tienes WhatsApp Business?</span>
+    <div class="pills" id="q-wa">
+      <div class="pill" onclick="pick(this,'q-wa',false)">Sí, ya lo tengo</div>
+      <div class="pill" onclick="pick(this,'q-wa',false)">No, pero puedo instalarlo</div>
+      <div class="pill" onclick="pick(this,'q-wa',false)">Prefiero no cambiar</div>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-label">¿Desde dónde usarías el sistema principalmente?</span>
+    <div class="pills" id="q-dispositivo">
+      <div class="pill" onclick="pick(this,'q-dispositivo',false)">📱 Celular</div>
+      <div class="pill" onclick="pick(this,'q-dispositivo',false)">💻 Computador</div>
+      <div class="pill" onclick="pick(this,'q-dispositivo',false)">Mezcla de ambos</div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: PRIORIDADES -->
+<div class="section" id="sec6">
+  <div class="sec-num">Sección 6 de 7</div>
+  <div class="sec-title">Prioridades</div>
+  <div class="sec-sub">¿Qué necesitas que el sistema haga primero? Toca para reordenar.</div>
+
+  <div class="q">
+    <span class="q-label">Arrastra o toca las flechas para poner en orden de prioridad:</span>
+    <div class="pri-list" id="pri-list">
+      <div class="pri" data-v="App del cliente — reservar sin llamarme">
+        <span class="pri-n">1</span>
+        <span class="pri-t">App del cliente — reservar sin llamarme</span>
+        <span class="pri-ic">⠿</span>
+      </div>
+      <div class="pri" data-v="Contratos digitales con firma desde el celular">
+        <span class="pri-n">2</span>
+        <span class="pri-t">Contratos digitales con firma desde el celular</span>
+        <span class="pri-ic">⠿</span>
+      </div>
+      <div class="pri" data-v="Facturas y recibos automáticos por WhatsApp">
+        <span class="pri-n">3</span>
+        <span class="pri-t">Facturas y recibos automáticos por WhatsApp</span>
+        <span class="pri-ic">⠿</span>
+      </div>
+      <div class="pri" data-v="Alertas de SOAT y RTM antes de que venzan">
+        <span class="pri-n">4</span>
+        <span class="pri-t">Alertas de SOAT y RTM antes de que venzan</span>
+        <span class="pri-ic">⠿</span>
+      </div>
+      <div class="pri" data-v="Saber cuánto gana cada vehículo de verdad">
+        <span class="pri-n">5</span>
+        <span class="pri-t">Saber cuánto gana cada vehículo de verdad</span>
+        <span class="pri-ic">⠿</span>
+      </div>
+      <div class="pri" data-v="Control de deudas y scoring de clientes">
+        <span class="pri-n">6</span>
+        <span class="pri-t">Control de deudas y scoring de clientes</span>
+        <span class="pri-ic">⠿</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7: DATOS -->
+<div class="section" id="sec7">
+  <div class="sec-num">Sección 7 de 7</div>
+  <div class="sec-title">Datos del negocio</div>
+  <div class="sec-sub">Para configurar el sistema con tu información real desde el día 1.</div>
+
+  <div class="inp-group"><span class="inp-label">Nombre del negocio</span><input class="inp" id="biz-name" placeholder="Ej: Alquiler La 14" type="text"></div>
+  <div class="inp-group"><span class="inp-label">Tu nombre</span><input class="inp" id="owner-name" placeholder="Nombre del propietario" type="text"></div>
+  <div class="inp-group"><span class="inp-label">WhatsApp del negocio (solo números)</span><input class="inp" id="wa-num" placeholder="Ej: 3158241190" type="tel"></div>
+  <div class="inp-group"><span class="inp-label">Ciudad donde operas</span><input class="inp" id="ciudad" placeholder="Ej: La Dorada, Caldas" type="text"></div>
+  <div class="inp-group"><span class="inp-label">¿Algo más que deba saber?</span><textarea class="inp" id="notas" placeholder="Horarios especiales, restricciones, clientes frecuentes, lo que consideres importante..."></textarea></div>
+</div>
+
+<!-- CONFIRM -->
+<div class="confirm" id="confirm-screen" style="display:none">
+  <div class="confirm-ic">✅</div>
+  <div class="confirm-t">¡Todo listo!</div>
+  <div class="confirm-s">Toca el botón para enviar tus respuestas por WhatsApp y comenzar a construir el sistema.</div>
+  <div class="confirm-card" id="resumen-card"></div>
+  <button class="btn-wa" onclick="sendWA()">
+    <span style="font-size:20px">💬</span> Enviar respuestas por WhatsApp
+  </button>
+  <div style="margin-top:14px;font-size:12px;color:#aaa">Se abrirá WhatsApp con el resumen completo de tus respuestas</div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bot" id="bot-nav" style="display:none">
+  <button class="btn-back" id="btn-back" onclick="goBack()" style="display:none">← Atrás</button>
+  <button class="btn-next" id="btn-next" onclick="goNext()">Siguiente →</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var cur = 0;
+var total = 7;
+var answers = {};
+
+function startQ() {
+  document.getElementById("hero-section").style.display = "none";
+  document.getElementById("prog-wrap").style.display = "block";
+  document.getElementById("bot-nav").style.display = "flex";
+  goTo(1);
+}
+
+function goTo(n) {
+  if (cur > 0) {
+    var old = document.getElementById("sec"+cur);
+    if (old) old.classList.remove("on");
+  }
+  cur = n;
+  var el = document.getElementById("sec"+cur);
+  if (el) el.classList.add("on");
+  // progress
+  document.getElementById("prog").style.width = (cur/total*100)+"%";
+  for (var i=1; i<=total; i++) {
+    var ps = document.getElementById("ps"+i);
+    if (!ps) continue;
+    ps.className = "ps";
+    if (i < cur) ps.classList.add("done");
+    if (i === cur) ps.classList.add("cur");
+  }
+  // nav buttons
+  document.getElementById("btn-back").style.display = cur > 1 ? "block" : "none";
+  document.getElementById("btn-next").textContent = cur === total ? "Ver resumen →" : "Siguiente →";
+  window.scrollTo(0,0);
+}
+
+function goNext() {
+  if (cur < total) {
+    collectSection(cur);
+    goTo(cur + 1);
+  } else {
+    collectSection(cur);
+    showConfirm();
+  }
+}
+
+function goBack() {
+  if (cur > 1) goTo(cur - 1);
+}
+
+function pick(el, grp, multi) {
+  var pills = document.getElementById(grp).querySelectorAll(".pill");
+  if (!multi) pills.forEach(function(p){ p.classList.remove("on"); });
+  el.classList.toggle("on");
+}
+
+function pickCard(el, grp) {
+  document.getElementById(grp).querySelectorAll(".crd").forEach(function(c){ c.classList.remove("on"); });
+  el.classList.add("on");
+}
+
+function getSelected(grp) {
+  var selected = [];
+  var container = document.getElementById(grp);
+  if (!container) return "";
+  container.querySelectorAll(".pill.on, .crd.on").forEach(function(el){
+    selected.push(el.querySelector(".crd-t") ? el.querySelector(".crd-t").textContent.trim() : el.textContent.trim());
+  });
+  return selected.join(", ");
+}
+
+function collectSection(n) {
+  if (n === 1) {
+    answers.flota = getSelected("q-flota");
+    answers.tipos = getSelected("q-tipos");
+    answers.terceros = getSelected("q-terceros");
+  } else if (n === 2) {
+    answers.canales = getSelected("q-canales");
+    answers.contratos = getSelected("q-contratos");
+    answers.requisitos = getSelected("q-requisitos");
+    answers.volumen = getSelected("q-volumen");
+  } else if (n === 3) {
+    answers.precio_min = document.getElementById("precio-min").value;
+    answers.precio_max = document.getElementById("precio-max").value;
+    answers.deposito = getSelected("q-deposito-monto");
+    answers.pagos = getSelected("q-pagos");
+    answers.factura = getSelected("q-factura");
+  } else if (n === 4) {
+    answers.equipo = getSelected("q-equipo");
+    answers.dolor = getSelected("q-dolor");
+    answers.horario = getSelected("q-horario");
+  } else if (n === 5) {
+    answers.tech = getSelected("q-tech");
+    answers.wa_business = getSelected("q-wa");
+    answers.dispositivo = getSelected("q-dispositivo");
+  } else if (n === 6) {
+    var items = document.querySelectorAll("#pri-list .pri");
+    var pri = [];
+    items.forEach(function(it){ pri.push(it.getAttribute("data-v")); });
+    answers.prioridades = pri;
+  } else if (n === 7) {
+    answers.biz_name = document.getElementById("biz-name").value;
+    answers.owner_name = document.getElementById("owner-name").value;
+    answers.wa_num = document.getElementById("wa-num").value;
+    answers.ciudad = document.getElementById("ciudad").value;
+    answers.notas = document.getElementById("notas").value;
+  }
+}
+
+function showConfirm() {
+  for (var i=1; i<=total; i++) {
+    var el = document.getElementById("sec"+i);
+    if (el) el.classList.remove("on");
+  }
+  document.getElementById("confirm-screen").style.display = "block";
+  document.getElementById("prog-wrap").style.display = "none";
+  document.getElementById("bot-nav").style.display = "none";
+  window.scrollTo(0,0);
+
+  var card = document.getElementById("resumen-card");
+  var rows = [
+    ["Negocio", answers.biz_name || "—"],
+    ["Propietario", answers.owner_name || "—"],
+    ["Ciudad", answers.ciudad || "—"],
+    ["Flota", answers.flota || "—"],
+    ["Tipos", answers.tipos || "—"],
+    ["Volumen / semana", answers.volumen || "—"],
+    ["Principal dolor", answers.dolor || "—"],
+    ["Métodos de pago", answers.pagos || "—"],
+  ];
+  var html = "";
+  rows.forEach(function(r){
+    html += "<div class='confirm-row'><span class='ck'>"+r[0]+"</span><span class='cv'>"+r[1]+"</span></div>";
+  });
+  card.innerHTML = html;
+}
+
+function buildWAMessage() {
+  var pri = (answers.prioridades || []).map(function(p,i){ return (i+1)+". "+p; }).join("\n");
+  return "Hola! Aquí están mis respuestas del cuestionario de Alquiler La 14 👇\n\n" +
+    "📋 *DATOS DEL NEGOCIO*\n" +
+    "Negocio: " + (answers.biz_name||"—") + "\n" +
+    "Propietario: " + (answers.owner_name||"—") + "\n" +
+    "WhatsApp: " + (answers.wa_num||"—") + "\n" +
+    "Ciudad: " + (answers.ciudad||"—") + "\n\n" +
+    "🏍 *FLOTA*\n" +
+    "Vehículos: " + (answers.flota||"—") + "\n" +
+    "Tipos: " + (answers.tipos||"—") + "\n" +
+    "Terceros: " + (answers.terceros||"—") + "\n\n" +
+    "⚙️ *OPERACIÓN HOY*\n" +
+    "Canales reserva: " + (answers.canales||"—") + "\n" +
+    "Contratos hoy: " + (answers.contratos||"—") + "\n" +
+    "Requisitos cliente: " + (answers.requisitos||"—") + "\n" +
+    "Arriendos / semana: " + (answers.volumen||"—") + "\n\n" +
+    "💰 *PRECIOS Y PAGOS*\n" +
+    "Precio mínimo/día: " + (answers.precio_min||"—") + "\n" +
+    "Precio máximo/día: " + (answers.precio_max||"—") + "\n" +
+    "Depósito: " + (answers.deposito||"—") + "\n" +
+    "Pagos: " + (answers.pagos||"—") + "\n" +
+    "Facturas: " + (answers.factura||"—") + "\n\n" +
+    "👥 *EQUIPO*\n" +
+    "Personas: " + (answers.equipo||"—") + "\n" +
+    "Principal dolor: " + (answers.dolor||"—") + "\n" +
+    "Horario: " + (answers.horario||"—") + "\n\n" +
+    "📱 *TECNOLOGÍA*\n" +
+    "Nivel tech: " + (answers.tech||"—") + "\n" +
+    "WhatsApp Business: " + (answers.wa_business||"—") + "\n" +
+    "Dispositivo: " + (answers.dispositivo||"—") + "\n\n" +
+    "🎯 *PRIORIDADES*\n" + pri + "\n\n" +
+    "📝 *NOTAS ADICIONALES*\n" + (answers.notas||"Sin notas adicionales");
+}
+
+function sendWA() {
+  // CAMBIA ESTE NÚMERO por el tuyo (solo dígitos, con código de país)
+  var TU_NUMERO = "573507989276";
+  var msg = buildWAMessage();
+  var url = "https://wa.me/" + TU_NUMERO + "?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank");
+}
+
+// DRAG TO REORDER priorities
+var dragEl = null;
+document.querySelectorAll(".pri").forEach(function(el){
+  el.addEventListener("touchstart", function(e){
+    dragEl = el;
+    el.style.opacity = ".6";
+    el.style.background = "#fff8f8";
+    el.style.borderColor = "#e8192c";
+  }, {passive:true});
+  el.addEventListener("touchmove", function(e){
+    e.preventDefault();
+    var touch = e.touches[0];
+    var target = document.elementFromPoint(touch.clientX, touch.clientY);
+    var priTarget = target && target.closest(".pri");
+    if (priTarget && priTarget !== dragEl) {
+      var list = document.getElementById("pri-list");
+      var nodes = Array.from(list.children);
+      var si = nodes.indexOf(dragEl), ti = nodes.indexOf(priTarget);
+      if (si !== -1 && ti !== -1) {
+        if (si < ti) list.insertBefore(dragEl, priTarget.nextSibling);
+        else list.insertBefore(dragEl, priTarget);
+        updatePriNums();
+      }
+    }
+  }, {passive:false});
+  el.addEventListener("touchend", function(){
+    if (dragEl) {
+      dragEl.style.opacity = "1";
+      dragEl.style.background = "#fff";
+      dragEl.style.borderColor = "#eee";
+      dragEl = null;
+    }
+  });
+});
+
+function updatePriNums() {
+  document.querySelectorAll("#pri-list .pri").forEach(function(it, i){
+    it.querySelector(".pri-n").textContent = i + 1;
+  });
+}
+
+function showToast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 2500);
+}
+</script>
+</body>
+</html>
